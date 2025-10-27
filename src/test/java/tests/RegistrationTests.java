@@ -1,9 +1,7 @@
 package tests;
 
 import org.junit.*;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.LoginPage;
 import pages.MainPage;
@@ -11,7 +9,6 @@ import pages.RegistrationPage;
 import utils.DriverFactory;
 import java.time.Duration;
 import java.util.Random;
-
 import static org.junit.Assert.*;
 
 // Тесты регистрации нового пользователя
@@ -50,7 +47,7 @@ public class RegistrationTests {
         reg.setPassword("123456");
         reg.clickRegister();
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h2[text()='Вход']")));
+        assertTrue("Ожидается переход на страницу логина", reg.isLoginHeaderVisible());
         assertTrue(driver.getCurrentUrl().contains("/login"));
     }
 
