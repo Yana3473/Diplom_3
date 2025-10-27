@@ -1,9 +1,7 @@
 package tests;
 
 import org.junit.*;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.LoginPage;
 import pages.MainPage;
@@ -15,7 +13,7 @@ import java.time.Duration;
 
 import static org.junit.Assert.assertTrue;
 
-// Тесты Вход 
+// Тесты Вход
 public class LoginTests {
 
     private WebDriver driver;
@@ -23,7 +21,8 @@ public class LoginTests {
 
     @Before
     public void setUp() {
-        driver = DriverFactory.create("chrome");
+        String browser = System.getProperty("browser", "chrome");
+        driver = DriverFactory.create(browser);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
@@ -35,9 +34,8 @@ public class LoginTests {
 
     // Общая проверка успешного входа
     private void assertLoggedInSuccessfully() {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath(".//button[text()='Оформить заказ']")));
-        assertTrue(driver.findElement(By.xpath(".//button[text()='Оформить заказ']")).isDisplayed());
+        MainPage main = new MainPage(driver);
+        assertTrue(main.isOrderButtonDisplayed());
     }
 
     // Вход по кнопке «Войти в аккаунт» на главной

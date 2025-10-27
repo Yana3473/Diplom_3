@@ -15,7 +15,8 @@ public class NavigationTests {
 
     @Before
     public void setUp() {
-        driver = DriverFactory.create("chrome");
+        String browser = System.getProperty("browser", "chrome");
+        driver = DriverFactory.create(browser);
     }
 
     @After

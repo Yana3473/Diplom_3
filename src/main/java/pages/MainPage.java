@@ -3,11 +3,15 @@ package pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 // Главная страница сайта Stellar Burgers.
 
 public class MainPage {
     private final WebDriver driver;
+    private final WebDriverWait wait;
 
     // Локаторы элементов
     private final By loginButton = By.xpath("//button[text()='Войти в аккаунт']");
@@ -20,8 +24,12 @@ public class MainPage {
     private final By saucesTab = By.xpath("//span[text()='Соусы']");
     private final By fillingsTab = By.xpath("//span[text()='Начинки']");
 
+    // Локатор кнопки оформления заказа (для проверки успешного входа)
+    private final By orderButton = By.xpath("//button[text()='Оформить заказ']");
+
     public MainPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     @Step("Открыть главную страницу")
@@ -55,5 +63,11 @@ public class MainPage {
 
     @Step("Переход в раздел 'Начинки'")
     public void clickFillings() { driver.findElement(fillingsTab).click(); }
+
+    @Step("Проверить, что отображается кнопка 'Оформить заказ'")
+    public boolean isOrderButtonDisplayed() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(orderButton));
+        return driver.findElement(orderButton).isDisplayed();
+    }
 }
 

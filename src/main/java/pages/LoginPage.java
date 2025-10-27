@@ -3,11 +3,15 @@ package pages;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 //Страница авторизации
 
 public class LoginPage {
     private final WebDriver driver;
+    private final WebDriverWait wait;
 
     private final By emailField = By.xpath("//label[text()='Email']/following-sibling::input");
     private final By passwordField = By.xpath("//input[@type='password']");
@@ -17,6 +21,7 @@ public class LoginPage {
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     @Step("Ввести email: {email}")
@@ -42,6 +47,12 @@ public class LoginPage {
     @Step("Перейти на страницу восстановления пароля")
     public void goToForgotPassword() {
         driver.findElement(forgotPasswordLink).click();
+    }
+
+    @Step("Проверить, что кнопка 'Войти' отображается")
+    public boolean isLoginButtonVisible() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(loginButton));
+        return driver.findElement(loginButton).isDisplayed();
     }
 }
 

@@ -1,9 +1,7 @@
 package tests;
 
 import org.junit.*;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import pages.AccountPage;
 import pages.LoginPage;
@@ -22,7 +20,8 @@ public class LogoutTests {
 
     @Before
     public void setUp() {
-        driver = DriverFactory.create("chrome");
+        String browser = System.getProperty("browser", "chrome");
+        driver = DriverFactory.create(browser);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
@@ -47,20 +46,19 @@ public class LogoutTests {
         login.setPassword("123456");
         login.clickLogin();
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath(".//button[text()='Оформить заказ']")));
+        assertTrue("Не удалось войти — кнопка 'Оформить заказ' не найдена",
+                main.isOrderButtonDisplayed());
 
         // Переходим в личный кабинет
         main.clickAccountButton();
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//button[text()='Выход']")));
 
         // Нажимаем "Выход"
         AccountPage account = new AccountPage(driver);
         account.clickLogout();
 
-        wait.until(ExpectedConditions.urlContains("/login"));
-        assertTrue(driver.getCurrentUrl().contains("/login"));
+        // Проверяем, что после выхода пользователь на странице логина
+        LoginPage loginPage = new LoginPage(driver);
+        assertTrue("После выхода не открылся экран логина",
+                loginPage.isLoginButtonVisible());
     }
 }

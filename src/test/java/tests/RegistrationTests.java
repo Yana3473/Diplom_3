@@ -23,7 +23,8 @@ public class RegistrationTests {
 
     @Before
     public void setUp() {
-        driver = DriverFactory.create("chrome");
+        String browser = System.getProperty("browser", "chrome");
+        driver = DriverFactory.create(browser);
         driver.manage().window().maximize();
         wait = new WebDriverWait(driver, Duration.ofSeconds(5));
     }
